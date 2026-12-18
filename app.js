@@ -16,4 +16,4 @@ a.onpointerdown=e=>{if(e.target==b)return;moved=false;const dx=e.clientX-a.offse
 const mv=e=>{if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>6)moved=true;if(moved){a.style.left=e.clientX-dx+'px';a.style.top=e.clientY-dy+'px'}};
 const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
 document.body.append(a)}
-function ads(task){setTimeout(ad,1000);setInterval(()=>document.hidden||ad(),Math.max(10,35-5*task)*1000)}
+function ads(task){setTimeout(ad,1000);setInterval(()=>document.hidden||ad(),Math.max(5,40-10*task)*1000)}
