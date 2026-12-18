@@ -2,6 +2,6 @@
 $('main').innerHTML=`<h2>Check the quality of materials!</h2><div class="row"><div style="width:290px">${pic(4)}</div><div style="width:290px">${pic(5)}</div></div><div class="row d" id="belt"></div>`;
 const pick=[];for(let i=0;i<8;i++){$('#belt').insertAdjacentHTML('beforeend',`<div style="width:23%;min-width:130px">${pic(6+i)}<button data-i="${i}" data-v="1">✓</button> <button data-i="${i}" data-v="0">✗</button></div>`)}
 $('#belt').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick[b.dataset.i]=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b))};
-const KEY='10010011';// 1=accept, box 1 to 8
+const KEY='110001';// 1=accept, box 1 to 8
 foot('Approve the package if they follow the criterion, otherwise reject. After determining all packages, click submit.',()=>[...KEY].every((v,i)=>pick[i]===v),'materialshopping.html');ads(1);
 </script></html>
