@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s),pic=n=>`<img src="assets/p-${String(n).padS
 function foot(text,check,next){$('main').insertAdjacentHTML('beforeend',`<div class="foot"><div class="d">${text}</div><button class="img" id="go" aria-label="Submit">${pic(3)}</button></div>`);
 $('#go').onclick=()=>location.href=check()?next:'submissionerror.html'}
 const SHOP='https://shopee.ph/search?keyword=trash%20bin',WIKI='https://en.wikipedia.org/wiki/Cardboard';
-const ADS=[['YOU WON A FREE BOX!!!','https://en.wikipedia.org/wiki/Special:Random'],['Hot singles (cardboard) near you',WIKI],['Download more RAM','https://en.wikipedia.org/wiki/Sam_Altman'],['Click to see space stuff','https://apod.nasa.gov/apod/'],['Where is the pointer??','https://pointerpointer.com'],
+const ADS=[['YOU WON A FREE BOX!!!','https://en.wikipedia.org/wiki/Special:Random'],['Hot singles (cardboard) near you',WIKI],['In a sticky situation?','https://youtu.be/1oYWnbTSang?si=NBfYLjSxvyMN_hD-'],['Download more RAM','https://en.wikipedia.org/wiki/Sam_Altman'],['Click to see space stuff','https://apod.nasa.gov/apod/'],['Where is the pointer??','https://pointerpointer.com'],
 ['Click me for a fun time!','https://neal.fun'],['Stuck? try this!','assets/gitgud.png'],['please send feedback here!',SHOP],['hot cardboards in ur area',WIKI],['Click me for spicy cardboards',WIKI],['Soggy wet cardboards',WIKI]];
 const rnd=m=>Math.random()*Math.max(0,m);
 function ad(x,y,p){if(document.querySelectorAll('.ad').length>=100)return;
