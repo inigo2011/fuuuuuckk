@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Level 5</title><link rel="stylesheet" href="style.css"><main></main><script src="app.js"></script><script>
+const C=[6,5,3,6,8,8,8,5,5,3,2],R=[2,6,4,8,3,4,4,6,10,9,3];
+const G={'1,5':'NW','1,7':'EW','2,3':'NE','3,4':'EW','4,1':'NW','5,5':'SW','7,0':'NS','8,0':'NS','9,10':'NE','10,3':'NS','10,9':'NW'};
+const board={...G};let tool='NS';
+const draw=v=>{const P={N:'20 0',S:'20 40',E:'40 20',W:'0 20'};return v?`<svg viewBox="0 0 40 40"><path d="M${P[v[0]]}Q20 20 ${P[v[1]]}" fill="none" stroke="#1b1b1b" stroke-width="11"/><path d="M${P[v[0]]}Q20 20 ${P[v[1]]}" fill="none" stroke="#e0c56a" stroke-width="7" stroke-dasharray="3 4"/></svg>`:''};
+$('main').innerHTML=`<h2>Deliver the materials!</h2><p class="d">Each number counts <u>ALL</u> rails in that row/column, including the grey locked rails already placed. Start: ▲ at the bottom. Finish: ▶ on the right.</p><div id="g" style="display:grid;grid-template-columns:2.4em repeat(11,1fr) 3.4em;width:min(100%,720px);margin:0 auto;position:relative;z-index:1;align-items:center"></div><div class="row"><button class="on" data-t="NS">│ vertical</button><button data-t="EW">─ horizontal</button><button data-t="C">└ corner (click again to rotate)</button></div>`;
+let h='<b></b>'+C.map(n=>`<b>${n}</b>`).join('')+'<b></b>';
+for(let y=0;y<11;y++){h+='<b></b>';for(let x=0;x<11;x++)h+=`<div data-k="${y},${x}" style="aspect-ratio:1;border:1px solid #999;background:${G[y+','+x]?'#ddd':'#fff'}">${draw(board[y+','+x])}</div>`;h+=`<b>${R[y]}${y==9?' ▶':''}</b>`}
+$('#g').innerHTML=h+'<b></b><b></b><b></b><b></b><b>▲</b>';
+$('main').onclick=e=>{const t=e.target.closest('[data-t]'),c=e.target.closest('[data-k]');
+if(t){tool=t.dataset.t;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b==t))}
+if(c&&!G[c.dataset.k]){const k=c.dataset.k,o=board[k],turn=['NE','ES','SW','NW'];
+board[k]=tool=='C'?turn[(turn.indexOf(o)+1)%4]:o==tool?'':tool;c.innerHTML=draw(board[k])}};
+function ok(){let y=10,x=3,from='S';const seen=new Set,r=Array(11).fill(0),c=[...r];
+while(true){const k=y+','+x,v=board[k];if(!v||seen.has(k)||!v.includes(from))return false;seen.add(k);r[y]++;c[x]++;
+const to=v.replace(from,'');if(k=='9,10'&&to=='E')break;y+={N:-1,S:1}[to]||0;x+={W:-1,E:1}[to]||0;from={N:'S',S:'N',E:'W',W:'E'}[to];if(y<0||y>10||x<0||x>10)return false}
+return seen.size==Object.values(board).filter(Boolean).length&&r.join()==R.join()&&c.join()==C.join()}
+foot('Create a path based on the number of rails allowed per column and row (grey locked rails count too). When done, click submit.',ok,'packagesorting.html');ads(3);
+</script></html>

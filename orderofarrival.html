@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Level 5</title><link rel="stylesheet" href="style.css"><main></main><script src="app.js"></script><script>
+const N=['A01','A02','A03','A04','B01','B02','B03','C01','C02'];
+const KEY='B03 A01 A02 A03 A04 B01 B02 C01 C02'.split(' ');
+const slot=Array(9).fill(null);let held=null;
+$('main').innerHTML=`<h2>Arrange the packages!</h2><div class="row"><div id="belt" class="d" style="width:180px"></div><div id="pool" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:2;min-width:280px;align-content:start"></div><div style="flex:1;min-width:220px">${pic(58)}${pic(59)}${pic(60)}</div></div>`;
+function draw(){$('#belt').innerHTML=slot.map((n,i)=>`<button data-s="${i}" style="display:block;width:100%;min-height:62px;margin:3px 0">${i+1}${n?pic(49+N.indexOf(n)):''}</button>`).join('');
+$('#pool').innerHTML=N.filter(n=>!slot.includes(n)).map(n=>`<button data-n="${n}" class="${held==n?'on':''}">${pic(49+N.indexOf(n))}${n}</button>`).join('')}
+$('main').onclick=e=>{const n=e.target.closest('[data-n]'),s=e.target.closest('[data-s]');if(n)held=n.dataset.n;else if(s){slot[s.dataset.s]=held;held=null}else return;draw()};
+draw();foot('Arrange the boxes by order of arrival based on the labels and criteria. Click a box, then a slot. Up arrow = north, down = south. When done, click submit.',()=>KEY.every((v,i)=>slot[i]===v),'shipmentschedule.html');ads(5);
+</script></html>

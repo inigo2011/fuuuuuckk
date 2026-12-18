@@ -1,0 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#f2f2f2;color:#1b1b1b;font:26px 'Patrick Hand','Comic Sans MS',cursive;text-align:center}
+main{max-width:1100px;margin:12px auto;padding:14px 14px 90px;min-height:92vh;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+main,.d,button,input{border:3px solid #1b1b1b;border-radius:255px 12px 225px 12px/12px 225px 12px 255px}
+.d{background:#fff;padding:8px}button,input{font:inherit;background:#fff;color:inherit;padding:4px 14px;cursor:pointer}button.on{background:#1b1b1b;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-start}img{max-width:100%;display:block;margin:auto}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}.img{border:0;background:none;padding:0;width:170px;flex:none}
+.ad{position:fixed;z-index:5;width:290px;touch-action:none;cursor:grab;user-select:none;background:#fff;box-shadow:5px 5px 0 #1b1b1b;animation:up .35s cubic-bezier(.1,.8,.3,1)}.ad a{display:block;color:inherit;padding:12px;font-size:24px}.ad button{float:right}
+@keyframes up{from{transform:translateY(100vh)}}
+@media(prefers-reduced-motion:reduce){.ad{animation:none}}
+main{overflow:visible}.foot{position:relative;z-index:6;margin-top:18px}h2{margin:.3em 0}b{font-size:1.05em}

@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Level 5</title><link rel="stylesheet" href="style.css"><main><pre id="boot" style="text-align:left"></pre></main><script src="app.js"></script><script>
+const L=['KHORYNTH OS v5.0','Checking memory... OK','Loading cardboard... OK','Removing ads... FAILED','Welcome.'];let i=0;
+const t=setInterval(()=>{$('#boot').textContent+=L[i++]+'\n';if(i==L.length){clearInterval(t);setTimeout(()=>$('main').innerHTML=`<span></span><a href="qualitycheck.html" class="img" style="align-self:flex-end">${pic(1)}</a>`,900)}},700);
+</script></html>

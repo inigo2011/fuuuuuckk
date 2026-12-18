@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Level 5</title><link rel="stylesheet" href="style.css"><main></main><script src="app.js"></script><script>
+const row=(a,n,w)=>`<div class="row">${Array.from({length:n},(_,i)=>`<div style="width:${w}">${pic(a+i)}</div>`).join('')}</div>`;
+const M={Steel:74.25,Glass:31.5,Polymer:36.5,Circuit:174,'Fuel Cell':15.75};
+$('main').innerHTML=`<h2>Buy materials for everyone!</h2>${row(14,5,'19%')}<hr>${row(19,8,'23%')}<hr><div class="row">${Object.keys(M).map(k=>`<label>${k}<br><input type="number" step="0.25" min="0" size="6" data-k="${k}" style="width:120px"></label>`).join('')}</div>`;
+foot('Check the needed items of each khorynth. Refer to the material list, then order the needed materials. After determining the amount, click submit.',()=>[...document.querySelectorAll('input')].every(i=>+i.value===M[i.dataset.k]),'itemshipping.html');ads(2);
+</script></html>

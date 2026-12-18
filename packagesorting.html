@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Level 5</title><link rel="stylesheet" href="style.css"><main></main><script src="app.js"></script><script>
+const K={RED:'#e85a5a',WHITE:'#fff',ORANGE:'#f5a142',CYAN:'#5fd6e0',GREEN:'#7ac96b',PURPLE:'#b58ae0',PINK:'#f79ac8',BLACK:'#333'};
+const BOX=[27,29,30,31,32,34,37,40,41,43,44,45,46,62,63,64];
+const KEY=['RED','CYAN','BLACK','GREEN','PURPLE','WHITE','BLACK','PINK','ORANGE','PURPLE','WHITE','ORANGE','GREEN','WHITE','RED','WHITE'];// one color per package
+let tool='RED';const pick=[];
+$('main').innerHTML=`<h2>Sort the packages!</h2><div class="row"><div id="g" style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;flex:3;min-width:300px">${BOX.map((n,i)=>`<div class="d" data-i="${i}">${pic(n)}<b>&nbsp;</b></div>`).join('')}</div><div style="flex:1;min-width:230px">${pic(47)}${pic(48)}</div></div><div class="row">${Object.entries(K).map(([n,v])=>`<button data-c="${n}" style="border-width:${n==tool?7:3}px;background:${v};color:${n=='BLACK'?'#fff':'#000'}">● ${n}</button>`).join('')}</div>`;
+$('main').onclick=e=>{const b=e.target.closest('[data-c]'),d=e.target.closest('[data-i]');
+if(b){tool=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.style.borderWidth=x==b?'7px':'3px')}
+if(d){pick[d.dataset.i]=tool;d.style.background=K[tool];d.style.color=tool=='BLACK'?'#fff':'#000';d.querySelector('b').textContent=tool}};
+foot('Determine which Khorynths receive which packages based on the labels. If more than one rule fits a package, use the first one in the list (top to bottom). When done sorting, click submit.',()=>KEY.every((v,i)=>v.split('|').includes(pick[i])),'orderofarrival.html');ads(4);
+</script></html>
