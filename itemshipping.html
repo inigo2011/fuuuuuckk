@@ -5,7 +5,7 @@ const board={...G};let tool='NS';
 const draw=v=>{const P={N:'20 0',S:'20 40',E:'40 20',W:'0 20'};return v?`<svg viewBox="0 0 40 40"><path d="M${P[v[0]]}Q20 20 ${P[v[1]]}" fill="none" stroke="#1b1b1b" stroke-width="11"/><path d="M${P[v[0]]}Q20 20 ${P[v[1]]}" fill="none" stroke="#e0c56a" stroke-width="7" stroke-dasharray="3 4"/></svg>`:''};
 $('main').innerHTML=`<h2>Deliver the materials!</h2><p class="d">Each number counts <u>ALL</u> rails in that row/column, including the grey locked rails already placed. Start: ▲ at the bottom. Finish: ▶ on the right.</p><div id="g" style="display:grid;grid-template-columns:2.4em repeat(11,1fr) 3.4em;width:min(100%,720px);margin:0 auto;position:relative;z-index:1;align-items:center"></div><div class="row"><button class="on" data-t="NS">│ vertical</button><button data-t="EW">─ horizontal</button><button data-t="C">└ corner (click again to rotate)</button></div>`;
 let h='<b></b>'+C.map(n=>`<b>${n}</b>`).join('')+'<b></b>';
-for(let y=0;y<11;y++){h+='<b></b>';for(let x=0;x<11;x++)h+=`<div data-k="${y},${x}" style="aspect-ratio:1;border:1px solid #999;background:${G[y+','+x]?'rgba(200,200,200,.85)':'rgba(255,255,255,.85)'}">${draw(board[y+','+x])}</div>`;h+=`<b>${R[y]}${y==9?' ▶':''}</b>`}
+for(let y=0;y<11;y++){h+='<b></b>';for(let x=0;x<11;x++)h+=`<div data-k="${y},${x}" style="aspect-ratio:1;border:1px solid #999;background:${G[y+','+x]?'rgba(200,200,200,.50)':'rgba(255,255,255,.85)'}">${draw(board[y+','+x])}</div>`;h+=`<b>${R[y]}${y==9?' ▶':''}</b>`}
 $('#g').innerHTML=h+'<b></b><b></b><b></b><b></b><b>▲</b>';
 $('main').onclick=e=>{const t=e.target.closest('[data-t]'),c=e.target.closest('[data-k]');
 if(t){tool=t.dataset.t;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b==t))}
